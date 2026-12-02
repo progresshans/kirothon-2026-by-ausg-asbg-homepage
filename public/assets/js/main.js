@@ -80,7 +80,7 @@
   /* ---------- nav ---------- */
   const nav = $("[data-nav]");
   const heroTitle = $(".hero__title");
-  if (nav && heroTitle && "IntersectionObserver" in window) {
+  if (nav && heroTitle && "IntersectionObserver" in window && !nav.hasAttribute("data-nav-persistent")) {
     new IntersectionObserver(([entry]) => {
       nav.classList.toggle("is-visible", !entry.isIntersecting && entry.boundingClientRect.top < 0);
     }).observe(heroTitle);
